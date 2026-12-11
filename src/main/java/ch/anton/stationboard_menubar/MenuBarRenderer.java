@@ -63,10 +63,23 @@ public class MenuBarRenderer {
             @Override public void mouseClicked(MouseEvent e) { openSettings(); }
         });
 
+        JLabel quit = new JLabel("Quit");
+        quit.setForeground(Color.GRAY);
+        quit.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        quit.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) { System.exit(0); }
+        });
+
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setOpaque(false);
+        footer.add(settings, BorderLayout.WEST);
+        footer.add(quit, BorderLayout.EAST);
+
+
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Color.BLACK);
         panel.add(label, BorderLayout.CENTER);
-        panel.add(settings, BorderLayout.SOUTH);
+        panel.add(footer, BorderLayout.SOUTH);
         dropdown.add(panel);
         // ↑ end of new block
 
