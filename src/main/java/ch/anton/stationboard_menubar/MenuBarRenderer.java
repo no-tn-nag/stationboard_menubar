@@ -137,7 +137,7 @@ public class MenuBarRenderer {
         for (int i = 0; i < Math.min(ROWS, departures.size()); i++) {
             Departure d = departures.get(i);
             sb.append("<tr>")
-                    .append("<td width='40' nowrap>").append(escape(d.line())).append("</td>")
+                    .append("<td width='60' nowrap>").append(escape(d.line())).append("</td>")
                     .append("<td width='230' nowrap>").append(escape(shorten(d.destination()))).append("</td>")
                     .append("<td width='40' align='right' nowrap>")
                     .append(TimeFormatter.countdown(d.time())).append("</td>")

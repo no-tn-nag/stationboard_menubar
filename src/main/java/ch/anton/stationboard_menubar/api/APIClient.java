@@ -1,7 +1,6 @@
 package ch.anton.stationboard_menubar.api;
 
 import ch.anton.stationboard_menubar.model.*;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.net.URI;
@@ -13,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 public class APIClient {
     private final HttpClient client;
@@ -20,6 +20,8 @@ public class APIClient {
     private final ObjectMapper mapper;
     private static final int LIMIT = 10;
     private static final String LOCATIONS = "https://transport.opendata.ch/v1/locations?type=station&query=";
+
+    private static final Set<String> TRAIN_CATEGORIES = Set.of("S", "SN", "IC", "ICE", "ICN", "IR", "IRE", "RE", "R", "EC", "EN", "RJX", "TGV", "PE");
 
 
     public APIClient() {
@@ -39,7 +41,13 @@ public class APIClient {
     }
 
     private static Departure toDeparture(Entry e) {
-        return new Departure(e.number(), e.to(), e.stop().effectiveDeparture(), e.stop().platform());
+        return new Departure(lineLabel(e), e.to(), e.stop().effectiveDeparture(), e.stop().platform());
+    }
+
+    private static String lineLabel(Entry e) {
+        return TRAIN_CATEGORIES.contains(e.category())
+                ? e.category() + e.number()
+                : e.number();
     }
 
     public List<String> searchStations(String query) throws Exception {
